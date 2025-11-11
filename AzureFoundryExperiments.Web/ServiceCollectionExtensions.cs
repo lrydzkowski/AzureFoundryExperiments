@@ -5,14 +5,12 @@ namespace AzureFoundryExperiments.Web;
 
 internal static class ServiceCollectionExtensions
 {
-    public static IServiceCollection AddWebServices(this IServiceCollection services, IConfiguration configuration)
+    public static void AddWebServices(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddControllers();
         services.AddOpenApi();
         services.AddOptionsType<AiOptions>(configuration, AiOptions.Position);
         services.AddServices();
-
-        return services;
     }
 
     private static void AddOptionsType<TOptions>(
