@@ -3,7 +3,7 @@ using AzureFoundryExperiments.Web;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddWebServices();
+builder.Services.AddWebServices(builder.Configuration);
 
 CultureInfo culture = new("en-US");
 CultureInfo.DefaultThreadCurrentCulture = culture;

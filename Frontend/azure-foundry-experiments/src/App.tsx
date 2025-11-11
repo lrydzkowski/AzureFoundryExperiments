@@ -5,9 +5,10 @@ import './App.css';
 function App() {
   const [text, setText] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleStream = async () => {
-    if (isStreaming) {
+  const getStreamedResponse = async () => {
+    if (isStreaming || isLoading) {
       return;
     }
 
@@ -46,13 +47,50 @@ function App() {
     }
   };
 
+  const getFullResponse = async () => {
+    if (isStreaming || isLoading) {
+      return;
+    }
+
+    setIsLoading(true);
+    setText('');
+
+    try {
+      const response = await fetch('/api/content/complete');
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      setText(data.response);
+    } catch (error) {
+      console.error('Complete response error:', error);
+      setText('Error: Failed to get complete response');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="app-container">
       <h1>Azure Foundry Experiments</h1>
-      <button onClick={handleStream} disabled={isStreaming}>
-        {isStreaming ? 'Streaming...' : 'Start Stream'}
-      </button>
-      <textarea value={text} readOnly placeholder="Click the button to start streaming..." />
+      <div className="button-group">
+        <button onClick={getStreamedResponse} disabled={isStreaming || isLoading}>
+          {isStreaming ? 'Streaming...' : 'Start Stream'}
+        </button>
+        <button onClick={getFullResponse} disabled={isStreaming || isLoading} className="complete-button">
+          {isLoading ? (
+            <>
+              <span className="spinner"></span>
+              Loading...
+            </>
+          ) : (
+            'Get Complete Response'
+          )}
+        </button>
+      </div>
+      <textarea value={text} readOnly placeholder="Click a button to start..." />
     </div>
   );
 }
