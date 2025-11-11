@@ -6,7 +6,7 @@ namespace AzureFoundryExperiments.Web.Controllers;
 
 [ApiController]
 [Route("api/content")]
-internal class ContentController : ControllerBase
+public class ContentController : ControllerBase
 {
     [HttpGet("")]
     public async Task StreamResponse(CancellationToken cancellationToken)
